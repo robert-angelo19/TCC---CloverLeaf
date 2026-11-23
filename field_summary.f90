@@ -105,7 +105,12 @@ SUBROUTINE field_summary()
 
   IF(parallel%boss) THEN
     !$  IF(OMP_GET_THREAD_NUM().EQ.0) THEN
-    WRITE(g_out,'(a6,i7,7e16.4)')' step:',step,vol,mass,mass/vol,press/vol,ie,ke,ie+ke
+    WRITE(g_out,'(a6,i7,7(1x,es24.16e3))') ' step:', step, &
+      REAL(vol,KIND=dp), REAL(mass,KIND=dp), &
+      REAL(mass,KIND=dp)/REAL(vol,KIND=dp), &
+      REAL(press,KIND=dp)/REAL(vol,KIND=dp), &
+      REAL(ie,KIND=dp), REAL(ke,KIND=dp), &
+      REAL(ie,KIND=dp)+REAL(ke,KIND=dp)
     WRITE(g_out,*)
   !$  ENDIF
   ENDIF
