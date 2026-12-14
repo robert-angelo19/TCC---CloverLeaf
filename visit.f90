@@ -35,7 +35,7 @@ SUBROUTINE visit
 
   INTEGER :: j,k,c,err,get_unit,u,dummy,tile
   INTEGER :: nxc,nyc,nxv,nyv,nblocks
-  REAL(KIND=wp)   :: temp_var
+  REAL(KIND=dp)   :: temp_var
 
   CHARACTER(len=80)           :: name
   CHARACTER(len=10)           :: chunk_name,tile_name,step_name
@@ -140,11 +140,11 @@ SUBROUTINE visit
       WRITE(u,'(a,2i12,a)')'DIMENSIONS',nxv,nyv,' 1'
       WRITE(u,'(a,i5,a)')'X_COORDINATES ',nxv,' double'
       DO j=chunk%tiles(tile)%t_xmin,chunk%tiles(tile)%t_xmax+1
-        WRITE(u,'(e12.4)')chunk%tiles(tile)%field%vertexx(j)
+        WRITE(u,'(e12.4)')REAL(chunk%tiles(tile)%field%vertexx(j),KIND=dp)
       ENDDO
       WRITE(u,'(a,i5,a)')'Y_COORDINATES ',nyv,' double'
       DO k=chunk%tiles(tile)%t_ymin,chunk%tiles(tile)%t_ymax+1
-        WRITE(u,'(e12.4)')chunk%tiles(tile)%field%vertexy(k)
+        WRITE(u,'(e12.4)')REAL(chunk%tiles(tile)%field%vertexy(k),KIND=dp)
       ENDDO
       WRITE(u,'(a)')'Z_COORDINATES 1 double'
       WRITE(u,'(a)')'0'
@@ -152,15 +152,15 @@ SUBROUTINE visit
       WRITE(u,'(a)')'FIELD FieldData 4'
       WRITE(u,'(a,i20,a)')'density 1 ',nxc*nyc,' double'
       DO k=chunk%tiles(tile)%t_ymin,chunk%tiles(tile)%t_ymax
-        WRITE(u,'(e12.4)')(chunk%tiles(tile)%field%density0(j,k),j=chunk%tiles(tile)%t_xmin,chunk%tiles(tile)%t_xmax)
+        WRITE(u,'(e12.4)')(REAL(chunk%tiles(tile)%field%density0(j,k),KIND=dp),j=chunk%tiles(tile)%t_xmin,chunk%tiles(tile)%t_xmax)
       ENDDO
       WRITE(u,'(a,i20,a)')'energy 1 ',nxc*nyc,' double'
       DO k=chunk%tiles(tile)%t_ymin,chunk%tiles(tile)%t_ymax
-        WRITE(u,'(e12.4)')(chunk%tiles(tile)%field%energy0(j,k),j=chunk%tiles(tile)%t_xmin,chunk%tiles(tile)%t_xmax)
+        WRITE(u,'(e12.4)')(REAL(chunk%tiles(tile)%field%energy0(j,k),KIND=dp),j=chunk%tiles(tile)%t_xmin,chunk%tiles(tile)%t_xmax)
       ENDDO
       WRITE(u,'(a,i20,a)')'pressure 1 ',nxc*nyc,' double'
       DO k=chunk%tiles(tile)%t_ymin,chunk%tiles(tile)%t_ymax
-        WRITE(u,'(e12.4)')(chunk%tiles(tile)%field%pressure(j,k),j=chunk%tiles(tile)%t_xmin,chunk%tiles(tile)%t_xmax)
+        WRITE(u,'(e12.4)')(REAL(chunk%tiles(tile)%field%pressure(j,k),KIND=dp),j=chunk%tiles(tile)%t_xmin,chunk%tiles(tile)%t_xmax)
       ENDDO
       WRITE(u,'(a,i20,a)')'viscosity 1 ',nxc*nyc,' double'
       DO k=chunk%tiles(tile)%t_ymin,chunk%tiles(tile)%t_ymax

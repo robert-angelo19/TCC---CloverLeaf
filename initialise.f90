@@ -25,7 +25,7 @@
 SUBROUTINE initialise
 
   USE clover_module
-    USE precision_mod, ONLY: wp
+    USE precision_mod, ONLY: wp, dp
   USE parse_module
   USE report_module
 
@@ -50,7 +50,7 @@ SUBROUTINE initialise
   IF(parallel%boss)THEN
     !$  IF(OMP_GET_THREAD_NUM().EQ.0) THEN
     WRITE(g_out,*)
-    WRITE(g_out,'(a15,f8.3)') 'Clover Version ',g_version
+    WRITE(g_out,'(a15,f8.3)') 'Clover Version ',REAL(g_version,KIND=dp)
     WRITE(g_out,'(a18)') 'MPI Version'
     !$    WRITE(g_out,'(a18)') 'OpenMP Version'
     WRITE(g_out,'(a14,i6)') 'Task Count ',parallel%max_task !MPI

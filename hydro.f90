@@ -192,40 +192,40 @@ SUBROUTINE hydro
                 IF ( parallel%boss ) THEN
                     WRITE(g_out,*)
                     WRITE(g_out,'(a58,2f16.4)')"Profiler Output                 Time            Percentage"
-                    WRITE(g_out,'(a23,2f16.4)')"Timestep              :",profiler%timestep,&
-                        100.0*(profiler%timestep/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Ideal Gas             :",profiler%ideal_gas,&
-                        100.0*(profiler%ideal_gas/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Viscosity             :",profiler%viscosity,&
-                        100.0*(profiler%viscosity/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"PdV                   :",profiler%PdV,&
-                        100.0*(profiler%PdV/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Revert                :",profiler%revert,&
-                        100.0*(profiler%revert/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Acceleration          :",profiler%acceleration,&
-                        100.0*(profiler%acceleration/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Fluxes                :",profiler%flux,&
-                        100.0*(profiler%flux/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Cell Advection        :",profiler%cell_advection,&
-                        100.0*(profiler%cell_advection/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Momentum Advection    :",profiler%mom_advection,&
-                        100.0*(profiler%mom_advection/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Reset                 :",profiler%reset,&
-                        100.0*(profiler%reset/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Summary               :",profiler%summary,&
-                        100.0*(profiler%summary/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Visit                 :",profiler%visit,&
-                        100.0*(profiler%visit/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Tile Halo Exchange    :",profiler%tile_halo_exchange,&
-                        100.0*(profiler%tile_halo_exchange/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Self Halo Exchange    :",profiler%self_halo_exchange,&
-                        100.0*(profiler%self_halo_exchange/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"MPI Halo Exchange     :",profiler%mpi_halo_exchange,&
-                        100.0*(profiler%mpi_halo_exchange/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"Total                 :",kernel_total,&
-                        100.0*(kernel_total/wall_clock)
-                    WRITE(g_out,'(a23,2f16.4)')"The Rest              :",wall_clock-kernel_total,&
-                        100.0*(wall_clock-kernel_total)/wall_clock
+                    WRITE(g_out,'(a23,2f16.4)')"Timestep              :",REAL(profiler%timestep,KIND=dp),&
+                        100.0_dp*(REAL(profiler%timestep,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Ideal Gas             :",REAL(profiler%ideal_gas,KIND=dp),&
+                        100.0_dp*(REAL(profiler%ideal_gas,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Viscosity             :",REAL(profiler%viscosity,KIND=dp),&
+                        100.0_dp*(REAL(profiler%viscosity,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"PdV                   :",REAL(profiler%PdV,KIND=dp),&
+                        100.0_dp*(REAL(profiler%PdV,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Revert                :",REAL(profiler%revert,KIND=dp),&
+                        100.0_dp*(REAL(profiler%revert,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Acceleration          :",REAL(profiler%acceleration,KIND=dp),&
+                        100.0_dp*(REAL(profiler%acceleration,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Fluxes                :",REAL(profiler%flux,KIND=dp),&
+                        100.0_dp*(REAL(profiler%flux,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Cell Advection        :",REAL(profiler%cell_advection,KIND=dp),&
+                        100.0_dp*(REAL(profiler%cell_advection,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Momentum Advection    :",REAL(profiler%mom_advection,KIND=dp),&
+                        100.0_dp*(REAL(profiler%mom_advection,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Reset                 :",REAL(profiler%reset,KIND=dp),&
+                        100.0_dp*(REAL(profiler%reset,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Summary               :",REAL(profiler%summary,KIND=dp),&
+                        100.0_dp*(REAL(profiler%summary,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Visit                 :",REAL(profiler%visit,KIND=dp),&
+                        100.0_dp*(REAL(profiler%visit,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Tile Halo Exchange    :",REAL(profiler%tile_halo_exchange,KIND=dp),&
+                        100.0_dp*(REAL(profiler%tile_halo_exchange,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Self Halo Exchange    :",REAL(profiler%self_halo_exchange,KIND=dp),&
+                        100.0_dp*(REAL(profiler%self_halo_exchange,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"MPI Halo Exchange     :",REAL(profiler%mpi_halo_exchange,KIND=dp),&
+                        100.0_dp*(REAL(profiler%mpi_halo_exchange,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"Total                 :",REAL(kernel_total,KIND=dp),&
+                        100.0_dp*(REAL(kernel_total,KIND=dp)/wall_clock)
+                    WRITE(g_out,'(a23,2f16.4)')"The Rest              :",wall_clock-REAL(kernel_total,KIND=dp),&
+                        100.0_dp*(wall_clock-REAL(kernel_total,KIND=dp))/wall_clock
                 ENDIF
             ENDIF
 

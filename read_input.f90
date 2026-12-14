@@ -129,31 +129,31 @@ SUBROUTINE read_input()
       SELECT CASE(word)
         CASE('initial_timestep')
           dtinit=parse_getrval(parse_getword(.TRUE.))
-          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'initial_timestep ',dtinit
+          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'initial_timestep ',REAL(dtinit,KIND=dp)
         CASE('max_timestep')
           dtmax=parse_getrval(parse_getword(.TRUE.))
-          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'max_timestep',dtinit
+          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'max_timestep',REAL(dtinit,KIND=dp)
         CASE('timestep_rise')
           dtrise=parse_getrval(parse_getword(.TRUE.))
-          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'timestep_rise',dtrise
+          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'timestep_rise',REAL(dtrise,KIND=dp)
         CASE('end_time')
           end_time=parse_getrval(parse_getword(.TRUE.))
-          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'end_time',end_time
+          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'end_time',REAL(end_time,KIND=dp)
         CASE('end_step')
           end_step=parse_getival(parse_getword(.TRUE.))
           IF(parallel%boss)WRITE(g_out,"(1x,a25,i12)")'end_step',end_step
         CASE('xmin')
           grid%xmin=parse_getrval(parse_getword(.TRUE.))
-          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'xmin',grid%xmin
+          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'xmin',REAL(grid%xmin,KIND=dp)
         CASE('xmax')
           grid%xmax=parse_getrval(parse_getword(.TRUE.))
-          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'xmax',grid%xmax
+          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'xmax',REAL(grid%xmax,KIND=dp)
         CASE('ymin')
           grid%ymin=parse_getrval(parse_getword(.TRUE.))
-          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'ymin',grid%ymin
+          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'ymin',REAL(grid%ymin,KIND=dp)
         CASE('ymax')
           grid%ymax=parse_getrval(parse_getword(.TRUE.))
-          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'ymax',grid%ymax
+          IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'ymax',REAL(grid%ymax,KIND=dp)
         CASE('x_cells')
           grid%x_cells=parse_getival(parse_getword(.TRUE.))
           IF(parallel%boss)WRITE(g_out,"(1x,a25,i12)")'x_cells',grid%x_cells
@@ -207,31 +207,31 @@ SUBROUTINE read_input()
 
               CASE('xvel')
                 states(state)%xvel=parse_getrval(parse_getword(.TRUE.))
-                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'xvel ',states(state)%xvel
+                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'xvel ',REAL(states(state)%xvel,KIND=dp)
               CASE('yvel')
                 states(state)%yvel=parse_getrval(parse_getword(.TRUE.))
-                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'yvel ',states(state)%yvel
+                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'yvel ',REAL(states(state)%yvel,KIND=dp)
               CASE('xmin')
                 states(state)%xmin=parse_getrval(parse_getword(.TRUE.))
-                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state xmin ',states(state)%xmin
+                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state xmin ',REAL(states(state)%xmin,KIND=dp)
               CASE('ymin')
                 states(state)%ymin=parse_getrval(parse_getword(.TRUE.))
-                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state ymin ',states(state)%ymin
+                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state ymin ',REAL(states(state)%ymin,KIND=dp)
               CASE('xmax')
                 states(state)%xmax=parse_getrval(parse_getword(.TRUE.))
-                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state xmax ',states(state)%xmax
+                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state xmax ',REAL(states(state)%xmax,KIND=dp)
               CASE('ymax')
                 states(state)%ymax=parse_getrval(parse_getword(.TRUE.))
-                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state ymax ',states(state)%ymax
+                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state ymax ',REAL(states(state)%ymax,KIND=dp)
               CASE('radius')
                 states(state)%radius=parse_getrval(parse_getword(.TRUE.))
-                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state radius ',states(state)%radius
+                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state radius ',REAL(states(state)%radius,KIND=dp)
               CASE('density')
                 states(state)%density=parse_getrval(parse_getword(.TRUE.))
-                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state density ',states(state)%density
+                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state density ',REAL(states(state)%density,KIND=dp)
               CASE('energy')
                 states(state)%energy=parse_getrval(parse_getword(.TRUE.))
-                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state energy ',states(state)%energy
+                IF(parallel%boss)WRITE(g_out,"(1x,a25,e12.4)")'state energy ',REAL(states(state)%energy,KIND=dp)
               CASE('geometry')
                 word=TRIM(parse_getword(.TRUE.))
                 SELECT CASE(word)
