@@ -111,7 +111,7 @@ MODULE definitions_module
     ,dtu_safe       &
     ,dtv_safe       &
     ,dtc_safe       &
-    ,dtdiv_safe     &
+    ,dtdiv_safe
   REAL(KIND=dp):: time           &
     ,dtc            &
     ,dtu            &
