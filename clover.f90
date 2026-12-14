@@ -45,6 +45,8 @@ CONTAINS
 
     INTEGER :: err
 
+    IF(parallel%max_task.EQ.1) RETURN
+
     CALL MPI_BARRIER(MPI_COMM_WORLD,err)
 
   END SUBROUTINE clover_barrier
@@ -357,6 +359,8 @@ CONTAINS
     INTEGER      :: message_count,err
     INTEGER      :: status(MPI_STATUS_SIZE,4)
     INTEGER      :: end_pack_index_left_right, end_pack_index_bottom_top,field
+
+    IF(parallel%max_task.EQ.1) RETURN
 
     ! Assuming 1 patch per task, this will be changed
 
@@ -710,6 +714,8 @@ CONTAINS
     INTEGER         :: req_send, req_recv
 
     left_task =chunk%chunk_neighbours(chunk_left) - 1
+
+    IF(parallel%max_task.EQ.1) RETURN
 
     CALL MPI_ISEND(left_snd_buffer,total_size*bytes_per_wp,MPI_BYTE,left_task,tag_send &
       ,MPI_COMM_WORLD,req_send,err)
@@ -1129,6 +1135,8 @@ CONTAINS
 
     right_task=chunk%chunk_neighbours(chunk_right) - 1
 
+    IF(parallel%max_task.EQ.1) RETURN
+
     CALL MPI_ISEND(right_snd_buffer,total_size*bytes_per_wp,MPI_BYTE,right_task,tag_send, &
       MPI_COMM_WORLD,req_send,err)
 
@@ -1542,6 +1550,8 @@ CONTAINS
     INTEGER      :: req_send, req_recv
 
     top_task=chunk%chunk_neighbours(chunk_top) - 1
+
+    IF(parallel%max_task.EQ.1) RETURN
 
     CALL MPI_ISEND(top_snd_buffer,total_size*bytes_per_wp,MPI_BYTE,top_task,tag_send, &
       MPI_COMM_WORLD,req_send,err)
@@ -1958,6 +1968,8 @@ CONTAINS
 
     bottom_task=chunk%chunk_neighbours(chunk_bottom) - 1
 
+    IF(parallel%max_task.EQ.1) RETURN
+
     CALL MPI_ISEND(bottom_snd_buffer,total_size*bytes_per_wp,MPI_BYTE,bottom_task,tag_send &
       ,MPI_COMM_WORLD,req_send,err)
 
@@ -2174,6 +2186,8 @@ CONTAINS
 
     INTEGER :: err
 
+    IF(parallel%max_task.EQ.1) RETURN
+
     value_dp=REAL(value,KIND=dp)
     total_dp=value_dp
 
@@ -2192,6 +2206,8 @@ CONTAINS
 
     INTEGER :: err
 
+    IF(parallel%max_task.EQ.1) RETURN
+
     value_dp=REAL(value,KIND=dp)
     minimum_dp=value_dp
 
@@ -2209,6 +2225,8 @@ CONTAINS
     REAL(KIND=dp) :: value_dp, maximum_dp
 
     INTEGER :: err
+
+    IF(parallel%max_task.EQ.1) RETURN
 
     value_dp=REAL(value,KIND=dp)
     maximum_dp=value_dp
@@ -2230,7 +2248,10 @@ CONTAINS
 
     INTEGER :: err
 
-    values(1)=value ! Just to ensure it will work in serial
+    IF(parallel%max_task.EQ.1) THEN
+      values(1)=value
+      RETURN
+    ENDIF
 
     value_dp=REAL(value,KIND=dp)
     CALL MPI_ALLGATHER(value_dp,1,MPI_DOUBLE_PRECISION,values_dp,1,MPI_DOUBLE_PRECISION,MPI_COMM_WORLD,err)
@@ -2247,6 +2268,8 @@ CONTAINS
     INTEGER :: maximum
 
     INTEGER :: err
+
+    IF(parallel%max_task.EQ.1) RETURN
 
     maximum=error
 
