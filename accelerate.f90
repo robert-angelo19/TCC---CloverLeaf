@@ -45,7 +45,7 @@ CONTAINS
           chunk%tiles(tile)%t_xmax,                  &
           chunk%tiles(tile)%t_ymin,                  &
           chunk%tiles(tile)%t_ymax,                  &
-          dt,                                     &
+          REAL(dt,KIND=wp),                       &
           chunk%tiles(tile)%field%xarea,                  &
           chunk%tiles(tile)%field%yarea,                  &
           chunk%tiles(tile)%field%volume,                 &
