@@ -24,7 +24,7 @@
 !>  scheme are defined here.
 
 MODULE definitions_module
-  USE precision_mod, ONLY: wp
+  USE precision_mod, ONLY: wp, dp
 
   USE data_module
    
@@ -98,13 +98,12 @@ MODULE definitions_module
   END TYPE profiler_type
   TYPE(profiler_type)  :: profiler
 
-  REAL(KIND=wp):: end_time
+  REAL(KIND=dp):: end_time
 
   INTEGER      :: end_step
 
-  REAL(KIND=wp):: dtold          &
+  REAL(KIND=dp):: dtold          &
     ,dt             &
-    ,time           &
     ,dtinit         &
     ,dtmin          &
     ,dtmax          &
@@ -113,6 +112,7 @@ MODULE definitions_module
     ,dtv_safe       &
     ,dtc_safe       &
     ,dtdiv_safe     &
+  REAL(KIND=dp):: time           &
     ,dtc            &
     ,dtu            &
     ,dtv            &

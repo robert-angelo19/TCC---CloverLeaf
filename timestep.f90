@@ -41,8 +41,8 @@ CONTAINS
     INTEGER :: tile
     INTEGER :: jldt,kldt
 
-    REAL(KIND=wp)   :: dtlp
-    REAL(KIND=wp)   :: x_pos,y_pos,xl_pos,yl_pos
+    REAL(KIND=dp)   :: dtlp
+    REAL(KIND=dp)   :: x_pos,y_pos,xl_pos,yl_pos
 
     REAL(KIND=dp)   :: kernel_time,timer
 

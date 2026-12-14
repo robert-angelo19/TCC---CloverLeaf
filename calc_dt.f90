@@ -20,7 +20,7 @@
 !>  @details Invokes the user specified timestep kernel.
 
 MODULE calc_dt_module
-  USE precision_mod, ONLY: wp
+  USE precision_mod, ONLY: wp, dp
 
 CONTAINS
 
@@ -32,9 +32,9 @@ CONTAINS
     IMPLICIT NONE
 
     INTEGER          :: tile
-    REAL(KIND=wp)    :: local_dt
+    REAL(KIND=dp)    :: local_dt
     CHARACTER(LEN=8) :: local_control
-    REAL(KIND=wp)    :: xl_pos,yl_pos
+    REAL(KIND=dp)    :: xl_pos,yl_pos
     INTEGER          :: jldt,kldt
 
     INTEGER          :: l_control

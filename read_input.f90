@@ -24,7 +24,7 @@
 SUBROUTINE read_input()
 
   USE clover_module
-    USE precision_mod, ONLY: wp
+    USE precision_mod, ONLY: wp, dp
   USE parse_module
   USE report_module
 
@@ -48,7 +48,7 @@ SUBROUTINE read_input()
   grid%x_cells=10
   grid%y_cells=10
 
-  end_time=10.0_wp
+  end_time=10.0_dp
   end_step=g_ibig
   complete=.FALSE.
 
@@ -57,14 +57,14 @@ SUBROUTINE read_input()
   
   tiles_per_chunk=1
 
-  dtinit=0.1_wp
-  dtmax=1.0_wp
-  dtmin=0.0000001_wp
-  dtrise=1.5_wp
-  dtc_safe=0.7_wp
-  dtu_safe=0.5_wp
-  dtv_safe=0.5_wp
-  dtdiv_safe=0.7_wp
+  dtinit=0.1_dp
+  dtmax=1.0_dp
+  dtmin=0.0000001_dp
+  dtrise=1.5_dp
+  dtc_safe=0.7_dp
+  dtu_safe=0.5_dp
+  dtv_safe=0.5_dp
+  dtdiv_safe=0.7_dp
 
   use_fortran_kernels=.TRUE.
   use_C_kernels=.FALSE.

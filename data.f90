@@ -20,7 +20,7 @@
 !>  @details Parameters used in the CloverLeaf are defined here.
 
 MODULE data_module
-  USE precision_mod, ONLY: wp
+  USE precision_mod, ONLY: wp, dp
 
   IMPLICIT NONE
 
@@ -28,8 +28,8 @@ MODULE data_module
 
   INTEGER,      PARAMETER :: g_ibig=640000
 
-  REAL(KIND=wp), PARAMETER :: g_small=MAX(1.0e-16_wp,TINY(1.0_wp)) &
-    ,g_big=HUGE(1.0_wp)
+  REAL(KIND=dp), PARAMETER :: g_small=MAX(1.0e-16_dp,TINY(1.0_dp)) &
+    ,g_big=HUGE(1.0_dp)
 
   INTEGER,      PARAMETER :: g_name_len_max=255 &
     ,g_xdir=1           &

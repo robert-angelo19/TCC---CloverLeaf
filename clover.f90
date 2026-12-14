@@ -2201,7 +2201,7 @@ CONTAINS
 
     IMPLICIT NONE
 
-    REAL(KIND=wp) :: value
+    REAL(KIND=dp) :: value
     REAL(KIND=dp) :: value_dp, minimum_dp
 
     INTEGER :: err

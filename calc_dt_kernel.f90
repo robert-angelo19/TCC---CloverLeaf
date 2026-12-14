@@ -58,9 +58,9 @@ CONTAINS
     IMPLICIT NONE
 
     INTEGER :: x_min,x_max,y_min,y_max
-    REAL(KIND=wp) :: g_small,g_big,dtmin,dt_min_val
+    REAL(KIND=dp) :: g_small,g_big,dtmin,dt_min_val
     REAL(KIND=dp) :: dt_min_val_dp
-    REAL(KIND=wp) :: dtc_safe,dtu_safe,dtv_safe,dtdiv_safe
+    REAL(KIND=dp) :: dtc_safe,dtu_safe,dtv_safe,dtdiv_safe
     REAL(KIND=wp), DIMENSION(x_min-2:x_max+3,y_min-2:y_max+2) :: xarea
     REAL(KIND=wp), DIMENSION(x_min-2:x_max+2,y_min-2:y_max+3) :: yarea
     REAL(KIND=wp), DIMENSION(x_min-2:x_max+2)             :: cellx
@@ -77,14 +77,14 @@ CONTAINS
     REAL(KIND=wp), DIMENSION(x_min-2:x_max+3,y_min-2:y_max+3) :: dt_min
 
     INTEGER          :: dtl_control
-    REAL(KIND=wp)    :: xl_pos,yl_pos
+    REAL(KIND=dp)    :: xl_pos,yl_pos
     INTEGER          :: jldt,kldt
     INTEGER          :: small
 
     INTEGER          :: j,k
 
     REAL(KIND=dp)    :: jk_control
-    REAL(KIND=wp)    :: div,dsx,dsy,dtut,dtvt,dtct,dtdivt,cc,dv1,dv2
+    REAL(KIND=dp)    :: div,dsx,dsy,dtut,dtvt,dtct,dtdivt,cc,dv1,dv2
 
     small=0
     dt_min_val_dp = REAL(g_big,KIND=dp)
@@ -103,35 +103,35 @@ CONTAINS
 !$ACC LOOP INDEPENDENT PRIVATE(dsx,dsy,cc,dv1,dv2,div,dtct,dtut,dtvt,dtdivt) REDUCTION(MIN : dt_min_val_dp)
       DO j=x_min,x_max
 
-        dsx=celldx(j)
-        dsy=celldy(k)
+        dsx=REAL(celldx(j),KIND=dp)
+        dsy=REAL(celldy(k),KIND=dp)
 
-        cc=soundspeed(j,k)*soundspeed(j,k)
-        cc=cc+2.0_wp*viscosity_a(j,k)/density0(j,k)
+        cc=REAL(soundspeed(j,k),KIND=dp)*REAL(soundspeed(j,k),KIND=dp)
+        cc=cc+2.0_dp*REAL(viscosity_a(j,k),KIND=dp)/REAL(density0(j,k),KIND=dp)
         cc=MAX(SQRT(cc),g_small)
 
         dtct=dtc_safe*MIN(dsx,dsy)/cc
 
         div=0.0
 
-        dv1=(xvel0(j  ,k)+xvel0(j  ,k+1))*xarea(j  ,k)
-        dv2=(xvel0(j+1,k)+xvel0(j+1,k+1))*xarea(j+1,k)
+        dv1=(REAL(xvel0(j,k),KIND=dp)+REAL(xvel0(j,k+1),KIND=dp))*REAL(xarea(j,k),KIND=dp)
+        dv2=(REAL(xvel0(j+1,k),KIND=dp)+REAL(xvel0(j+1,k+1),KIND=dp))*REAL(xarea(j+1,k),KIND=dp)
 
         div=div+dv2-dv1
 
-        dtut=dtu_safe*2.0_wp*volume(j,k)/MAX(ABS(dv1),ABS(dv2),g_small*volume(j,k))
+        dtut=dtu_safe*2.0_dp*REAL(volume(j,k),KIND=dp)/MAX(ABS(dv1),ABS(dv2),g_small*REAL(volume(j,k),KIND=dp))
 
-        dv1=(yvel0(j,k  )+yvel0(j+1,k  ))*yarea(j,k  )
-        dv2=(yvel0(j,k+1)+yvel0(j+1,k+1))*yarea(j,k+1)
+        dv1=(REAL(yvel0(j,k),KIND=dp)+REAL(yvel0(j+1,k),KIND=dp))*REAL(yarea(j,k),KIND=dp)
+        dv2=(REAL(yvel0(j,k+1),KIND=dp)+REAL(yvel0(j+1,k+1),KIND=dp))*REAL(yarea(j,k+1),KIND=dp)
 
         div=div+dv2-dv1
 
-        dtvt=dtv_safe*2.0_wp*volume(j,k)/MAX(ABS(dv1),ABS(dv2),g_small*volume(j,k))
+        dtvt=dtv_safe*2.0_dp*REAL(volume(j,k),KIND=dp)/MAX(ABS(dv1),ABS(dv2),g_small*REAL(volume(j,k),KIND=dp))
 
-        div=div/(2.0_wp*volume(j,k))
+        div=div/(2.0_dp*REAL(volume(j,k),KIND=dp))
 
         IF(div.LT.-g_small)THEN
-          dtdivt=dtdiv_safe*(-1.0_wp/div)
+          dtdivt=dtdiv_safe*(-1.0_dp/div)
         ELSE
           dtdivt=g_big
         ENDIF
@@ -148,15 +148,15 @@ CONTAINS
 
 !$ACC END DATA
 
-    dt_min_val=REAL(dt_min_val_dp,KIND=wp)
+    dt_min_val=dt_min_val_dp
 
     ! Extract the mimimum timestep information
     dtl_control=10.01*(jk_control-INT(jk_control))
     jk_control=jk_control-(jk_control-INT(jk_control))
     jldt=MOD(INT(jk_control),x_max)
     kldt=1+(jk_control/x_max)
-    xl_pos=cellx(jldt)
-    yl_pos=celly(kldt)
+    xl_pos=REAL(cellx(jldt),KIND=dp)
+    yl_pos=REAL(celly(kldt),KIND=dp)
 
     IF(dt_min_val.LT.dtmin) small=1
 
